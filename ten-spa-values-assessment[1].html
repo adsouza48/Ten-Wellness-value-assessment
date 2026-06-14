@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ten Wellness — Values Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  :root{
+    --beige:#F5F5DC; --paper:#FCFBF3; --ink:#242A2A; --muted:#7C766A;
+    --line:#E4DFCF; --line2:#EDE9DC;
+    --burgundy:#7E2E41; --wine:#5B2130; --clay:#C16E4C; --sage:#9AA07B; --olive:#828764;
+    --sand:#D9C3A5; --taupe:#C0B1A1;
+    --strong:#5F6540; --strong-bg:#ECEDDF; --strong-bar:#828764;
+    --mixed:#A85A33;  --mixed-bg:#F6E7DC;  --mixed-bar:#C16E4C;
+    --low:#7E2E41;    --low-bg:#F1E1E4;    --low-bar:#7E2E41;
+    --radius:16px; --shadow:0 1px 2px rgba(36,42,42,.04), 0 22px 48px -30px rgba(36,42,42,.34);
+  }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--beige);color:var(--ink);font-family:"Noto Naskh Arabic",Georgia,"Times New Roman",serif;line-height:1.62;-webkit-font-smoothing:antialiased;padding:34px 20px 90px}
+  .wrap{max-width:720px;margin:0 auto}
+  .brandbar{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:26px;text-align:center}
+  .emblem svg{display:block}
+  .brandbar .logo{height:54px;width:auto;display:block}
+  .eyebrow{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--burgundy);font-weight:600}
+  .card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:42px 44px;overflow:hidden}
+  .card .watermark{position:absolute;right:-70px;top:-70px;opacity:.05;pointer-events:none}
+  @media(max-width:560px){ body{padding:20px 12px 70px} .card{padding:26px 20px} .card .watermark{display:none} }
+  h1{font-weight:600;font-size:2rem;line-height:1.16;margin:0 0 16px;letter-spacing:-.005em}
+  h2{font-weight:600;font-size:1.35rem;margin:0 0 10px}
+  p{margin:0 0 15px} .lead{font-size:1.06rem}
+  .intro-eyebrow{font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;color:var(--burgundy);font-weight:600;margin:0 0 16px}
+  ul.clean{margin:0 0 24px;padding-left:0;list-style:none}
+  ul.clean li{position:relative;padding:7px 0 7px 28px}
+  ul.clean li::before{content:"";position:absolute;left:3px;top:15px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--clay)}
+  .fineprint{color:var(--muted);font-size:.86rem}
+  .btn{appearance:none;border:none;cursor:pointer;font-family:inherit;font-weight:600;font-size:.96rem;letter-spacing:.02em;background:var(--burgundy);color:var(--beige);padding:13px 28px;border-radius:999px;transition:transform .12s,background .15s}
+  .btn:hover{background:var(--wine)} .btn:active{transform:translateY(1px)} .btn[disabled]{opacity:.38;cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--burgundy);border:1px solid var(--taupe)} .btn.ghost:hover{background:#F1ECDD}
+  .btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .spacer{flex:1}
+  label.fld{display:block;font-weight:600;font-size:.92rem;margin:0 0 8px}
+  input[type=text]{width:100%;font-family:inherit;font-size:1rem;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+  .twofield{display:flex;gap:14px;flex-wrap:wrap}.twofield>div{flex:1;min-width:200px}
+  .progress{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+  .ptrack{flex:1;height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+  .pfill{height:100%;background:var(--burgundy);border-radius:99px;transition:width .35s ease}
+  .pcount{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.04em}
+  .vtag{display:inline-block;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--clay);font-weight:600;margin-bottom:12px}
+  .scenario{font-size:1.18rem;font-weight:500;line-height:1.42;margin:2px 0 24px}
+  .opts{display:flex;flex-direction:column;gap:11px;margin-bottom:8px}
+  .opt{display:flex;gap:14px;align-items:flex-start;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 17px;font-family:inherit;font-size:1rem;color:var(--ink);transition:border-color .14s,background .14s}
+  .opt:hover{border-color:var(--taupe);background:#FFFDF6}
+  .opt[aria-pressed=true]{border-color:var(--burgundy);background:#F6ECEC}
+  .dot{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1.6px solid var(--taupe);margin-top:2px;position:relative;transition:border-color .14s}
+  .opt[aria-pressed=true] .dot{border-color:var(--burgundy)}
+  .opt[aria-pressed=true] .dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--burgundy)}
+  .note{background:#F1ECDD;border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin:6px 0 24px;font-size:.92rem;color:#4A3F37}
+  .note b{color:var(--burgundy)}
+  .meta{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+  .meta .name{font-weight:600;font-size:1.5rem}
+  .meta .sub{font-size:.86rem;color:var(--muted)}
+  .summary{margin:0 0 26px}
+  .sumline{display:flex;gap:10px;align-items:baseline;margin:0 0 8px;font-size:.98rem}
+  .sumtag{flex:0 0 auto;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px;min-width:96px;text-align:center}
+  .sumtag.s{color:var(--strong);background:var(--strong-bg)}
+  .sumtag.m{color:var(--mixed);background:var(--mixed-bg)}
+  .sumtag.c{color:var(--low);background:var(--low-bg)}
+  .bars{margin:0 0 8px}
+  .bar{margin:0 0 16px;page-break-inside:avoid}
+  .bartop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px}
+  .barname{font-weight:600;font-size:1rem}
+  .barpct{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);font-size:.92rem;white-space:nowrap}
+  .bartrack{height:9px;background:#ECE7D7;border-radius:99px;overflow:hidden}
+  .barfill{height:100%;border-radius:99px}
+  .barfill.s{background:var(--strong-bar)} .barfill.m{background:var(--mixed-bar)} .barfill.c{background:var(--low-bar)}
+  .barread{font-size:.85rem;color:var(--ink);margin-top:6px}
+  .barflag{font-size:.8rem;color:var(--mixed);margin-top:3px;font-style:italic}
+  details.answers{margin-top:8px;border-top:1px solid var(--line2);padding-top:14px}
+  details.answers summary{cursor:pointer;font-weight:600;color:var(--burgundy);font-size:.92rem;list-style:none}
+  details.answers summary::-webkit-details-marker{display:none}
+  details.answers summary::before{content:"\25B8 ";color:var(--clay)}
+  details.answers[open] summary::before{content:"\25BE "}
+  .ans{font-size:.9rem;border-left:2px solid var(--line);padding:3px 0 3px 14px;margin:14px 0}
+  .ans .q{color:var(--muted);margin-bottom:3px}
+  .ans .a{display:flex;align-items:baseline;gap:9px}
+  .pill{flex:0 0 auto;font-size:.64rem;font-weight:600;padding:2px 9px;border-radius:99px}
+  .pill.hi{color:var(--strong);background:var(--strong-bg)}
+  .pill.mid{color:var(--mixed);background:var(--mixed-bg)}
+  .pill.lo{color:var(--low);background:var(--low-bg)}
+  .footnote{font-size:.78rem;color:var(--muted);margin-top:24px;border-top:1px solid var(--line2);padding-top:16px}
+  @media print{ body{background:#fff;padding:0} .card{box-shadow:none;border:none} .no-print{display:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script>
+/* TEN WELLNESS — VALUES ASSESSMENT. Options scored 0–3 (3 = strongest, 0 = violation). 5 scenarios per value. */
+const VALUES = {
+  integrity:{ name:"Integrity",
+    blurb:"Says what they mean and does what they say — honest even when it costs them.",
+    reads:{
+      s:"Chose the honest, accountable option throughout. Strong signal — confirm with one real past example.",
+      m:"Mostly honest, but took an avoidant option at least once. Ask about a time they owned a costly mistake.",
+      c:"Repeatedly chose to deflect or stay quiet. Investigate this directly before going further."}},
+  entrepreneurship:{ name:"Entrepreneurship",
+    blurb:"Acts like an owner — takes initiative, uses judgment, fixes things and cuts waste.",
+    reads:{
+      s:"Takes ownership and initiative without being asked. Strong — ask for a change they personally drove.",
+      m:"Some ownership, but waits or defers at times. Probe where they acted vs. waited for permission.",
+      c:"Tends to wait, defer, or protect status. Treat ownership as a real question to test."}},
+  speed:{ name:"Speed-to-Quality",
+    blurb:"Decides and delivers at a high standard without waiting for perfect information.",
+    reads:{
+      s:"Decides and ships at quality under pressure. Strong — confirm with a fast, high-stakes call they made.",
+      m:"Leans to either over-deliberating or over-rushing. Ask how they balance speed and quality.",
+      c:"Stalls for certainty or rushes carelessly. Probe how they handle deadlines with incomplete information."}},
+  fans:{ name:"Creating Fans, not Guests",
+    blurb:"Earns loyalty through attentiveness, recovery, and follow-through.",
+    flag:"High scores here can come from charm — check for real follow-through.",
+    reads:{
+      s:"Earns loyalty through follow-through, not just warmth. Strong — verify the follow-through is real.",
+      m:"Cares, but lets things slip or stops at the apology. Ask for a recovery example and its outcome.",
+      c:"Stops at warmth or deflects blame. Probe how they actually close the loop with people."}},
+  learning:{ name:"Evolving through Learning",
+    blurb:"Seeks and uses better knowledge, takes feedback well, and shares what they learn.",
+    reads:{
+      s:"Seeks feedback and acts on it. Strong — ask about feedback that changed how they work.",
+      m:"Accepts feedback but may not act on it. Probe what they changed after recent criticism.",
+      c:"Defends or avoids rather than learns. Treat coachability as a real question."}},
+  teamwork:{ name:"Humility with Teamwork",
+    blurb:"Shares credit, supports colleagues, and judges ideas on merit not familiarity.",
+    reads:{
+      s:"Shares credit and supports others by default. Strong — confirm with a team example, not a solo one.",
+      m:"Team-minded, with some self-protective moments. Ask about putting the team ahead of themselves.",
+      c:"Leans to self over team. Probe how they handle credit and helping colleagues."}},
+  comply:{ name:"Discuss then Comply",
+    blurb:"Challenges honestly in the discussion, then commits fully once the decision is made.",
+    flag:"A good score means they spoke up AND committed — not just agreed.",
+    reads:{
+      s:"Speaks up honestly, then commits fully. Strong — confirm both halves with one example.",
+      m:"Does one half well (voicing OR committing) but not both. Ask about executing a decision they argued against.",
+      c:"Either stays silent or won't get behind decisions. Probe this directly."}},
+  positivity:{ name:"Positivity & Fun",
+    blurb:"Keeps a constructive attitude under pressure and lifts the team while doing the work well.",
+    flag:"This is about a steady attitude, not the loudest or most cheerful person.",
+    reads:{
+      s:"Stays constructive under pressure. Strong — ask how they kept a team steady through a hard stretch.",
+      m:"Generally positive but dips or detaches at times. Probe their attitude during their hardest project.",
+      c:"Lets strain show or disengages. Probe how they carry a team's mood under stress."}}
+};
+
+const SCENARIOS = [
+  /* INTEGRITY */
+  { v:"integrity", prompt:"You realise a report you already submitted contains an error that happens to make your own results look better. It's unlikely anyone will catch it.", options:[
+    { t:"Correct it openly and tell whoever received it, even though it makes you look worse.", s:3 },
+    { t:"Quietly fix it in the next version and hope no one noticed the first.", s:1 },
+    { t:"Leave it — it's minor and already submitted.", s:0 },
+    { t:"Mention it only if someone happens to ask.", s:1 } ]},
+  { v:"integrity", prompt:"You promised a colleague you'd finish your part today, but you're overloaded and it's going to slip.", options:[
+    { t:"Tell them now, honestly, and agree a realistic new time.", s:3 },
+    { t:"Say nothing and hope to catch up before they notice.", s:1 },
+    { t:"Tell them it's \u201Calmost done\u201D to buy yourself time.", s:0 },
+    { t:"Wait until they follow up, then explain.", s:1 } ]},
+  { v:"integrity", prompt:"A manager asks you to tell a customer something you know isn't quite true — a capability you don't yet have, or a date you can't meet.", options:[
+    { t:"Decline to misstate it, propose honest wording that still serves the goal, and raise it with the manager.", s:3 },
+    { t:"Say it as instructed — it's their call, not yours.", s:1 },
+    { t:"Word it vaguely so it isn't technically a lie but still misleads.", s:0 },
+    { t:"Refuse flatly and drop it without offering an alternative.", s:1 } ]},
+  { v:"integrity", prompt:"A supplier offers you a personal gift in return for steering a decision their way. It's common in the market and no one would know.", options:[
+    { t:"Decline, and disclose the offer to your manager.", s:3 },
+    { t:"Decline, but don't mention it to anyone.", s:2 },
+    { t:"Accept the small gift but tell yourself it won't sway you.", s:1 },
+    { t:"Accept it and give their option extra consideration.", s:0 } ]},
+  { v:"integrity", prompt:"In a meeting, senior leaders ask whether your project is on track. It isn't, and admitting it now would be uncomfortable.", options:[
+    { t:"Say plainly that it's behind, why, and your plan to recover.", s:3 },
+    { t:"Admit it's behind, but downplay how far.", s:2 },
+    { t:"Say it's \u201Cbasically on track\u201D to get past the moment.", s:1 },
+    { t:"Say it's on track and hope to quietly fix it.", s:0 } ]},
+
+  /* ENTREPRENEURSHIP */
+  { v:"entrepreneurship", prompt:"You spot a recurring inefficiency in a process that isn't part of your job, and no one has asked you to fix it.", options:[
+    { t:"Map the issue, propose a fix with the likely benefit, and offer to lead it.", s:3 },
+    { t:"Mention it to your manager and leave it there.", s:2 },
+    { t:"Ignore it — not your responsibility.", s:0 },
+    { t:"Note it, and raise it only if it ever affects you directly.", s:1 } ]},
+  { v:"entrepreneurship", prompt:"A budget or resource you control could be reduced without hurting results.", options:[
+    { t:"Flag the saving proactively, even though a smaller budget might look like less status.", s:3 },
+    { t:"Spend it anyway so next period's allocation isn't cut.", s:0 },
+    { t:"Keep quiet — no one asked.", s:1 },
+    { t:"Raise it only if directly asked in a budget review.", s:1 } ]},
+  { v:"entrepreneurship", prompt:"You believe in a new approach that's better but risky; the safe option is certain but mediocre.", options:[
+    { t:"Make the case for it, name the risk honestly, and propose a small way to test it first.", s:3 },
+    { t:"Take the safe, mediocre option to avoid any blame.", s:1 },
+    { t:"Push the risky approach hard without acknowledging the downside.", s:1 },
+    { t:"Wait for someone senior to decide so it isn't on you.", s:0 } ]},
+  { v:"entrepreneurship", prompt:"A small experiment could noticeably improve results, but it's outside your remit and no one would fault you for leaving it.", options:[
+    { t:"Propose it, scope it small, and run it with your manager's nod.", s:3 },
+    { t:"Suggest it and hope someone else picks it up.", s:1 },
+    { t:"Park the idea — it's not your job.", s:0 },
+    { t:"Mention it once in passing, then drop it.", s:1 } ]},
+  { v:"entrepreneurship", prompt:"Midway through a task you realise the original plan is flawed and continuing wastes time and money.", options:[
+    { t:"Flag it quickly, propose a better plan, and adjust course.", s:3 },
+    { t:"Finish the plan as told — it was approved.", s:1 },
+    { t:"Keep going, but complain about it.", s:0 },
+    { t:"Stop and wait for someone to notice the problem.", s:1 } ]},
+
+  /* SPEED-TO-QUALITY */
+  { v:"speed", prompt:"You have enough information to make a sound decision now, but not perfect information — and the deadline is tight.", options:[
+    { t:"Make the best call you can now, explain your reasoning and the trade-off, and adjust if needed.", s:3 },
+    { t:"Wait for complete information, even if it means missing the deadline.", s:1 },
+    { t:"Decide instantly without thinking through the trade-off, just to be fast.", s:1 },
+    { t:"Escalate it upward so you don't have to make the call.", s:0 } ]},
+  { v:"speed", prompt:"A task can be done quickly and well, or slowly and perfectly. The window to act is short.", options:[
+    { t:"Deliver a strong, high-standard version within the window — cutting scope, not quality.", s:3 },
+    { t:"Take all the extra time for perfection and miss the window.", s:1 },
+    { t:"Ship something rushed and sloppy just to be first.", s:0 },
+    { t:"Do nothing until someone defines exactly what \u201Cgood enough\u201D means.", s:1 } ]},
+  { v:"speed", prompt:"The team has been debating a decision and is going in circles after everyone has had their say.", options:[
+    { t:"Move to close the debate, commit to a clear call, and shift to execution.", s:3 },
+    { t:"Keep debating until everyone fully agrees.", s:1 },
+    { t:"Go along silently with anything, just to end it.", s:1 },
+    { t:"Disengage and let it drift.", s:0 } ]},
+  { v:"speed", prompt:"A customer needs an answer today. You could give a solid answer now or a perfect one next week.", options:[
+    { t:"Give the solid answer now, flag what you'd refine, and follow up.", s:3 },
+    { t:"Promise the perfect answer next week.", s:1 },
+    { t:"Give a fast answer without checking it's sound.", s:1 },
+    { t:"Pass the question to someone else to avoid being wrong.", s:0 } ]},
+  { v:"speed", prompt:"A competitor has just moved, and your team could respond this week or deliberate for a month.", options:[
+    { t:"Push to ship a strong response this week, then improve it.", s:3 },
+    { t:"Take the full month to plan the perfect response.", s:1 },
+    { t:"React instantly with something half-baked.", s:1 },
+    { t:"Wait to see what everyone else does first.", s:0 } ]},
+
+  /* CREATING FANS, NOT GUESTS */
+  { v:"fans", prompt:"A customer has had a genuinely bad experience and is upset.", options:[
+    { t:"Own it sincerely, fix the specific problem, and follow up afterwards to be sure it's right.", s:3 },
+    { t:"Apologise warmly and reassure them, but take no concrete action.", s:1 },
+    { t:"Explain why it wasn't really your team's fault.", s:0 },
+    { t:"Offer a quick discount to end the conversation.", s:1 } ]},
+  { v:"fans", prompt:"A customer's request is reasonable but slightly outside policy, and meeting it would clearly win their loyalty.", options:[
+    { t:"Use judgment to solve it within reason, and flag the policy gap so it's fixed for others.", s:3 },
+    { t:"Refuse, citing the policy.", s:1 },
+    { t:"Bend the rule quietly and tell no one.", s:1 },
+    { t:"Promise to help, then let it quietly drop.", s:0 } ]},
+  { v:"fans", prompt:"You've finished helping a customer and notice something extra, unasked-for, that would genuinely delight them.", options:[
+    { t:"Do the small extra thing and make sure it actually helps.", s:3 },
+    { t:"Do nothing extra — you did what was asked.", s:1 },
+    { t:"Point it out but leave them to handle it.", s:2 },
+    { t:"Mention it mainly to look good, with no real benefit to them.", s:0 } ]},
+  { v:"fans", prompt:"A loyal customer makes a complaint that is, honestly, partly unreasonable.", options:[
+    { t:"Stay warm, fix what's fair, and keep the relationship intact.", s:3 },
+    { t:"Give in to everything just to avoid conflict.", s:1 },
+    { t:"Tell them plainly that they're being unreasonable.", s:0 },
+    { t:"Smile and agree in the moment, then do nothing.", s:1 } ]},
+  { v:"fans", prompt:"After a busy day, a small follow-up you promised a customer is still undone, and no one is chasing it.", options:[
+    { t:"Do it before you leave, because you said you would.", s:3 },
+    { t:"Leave it for tomorrow and hope to remember.", s:1 },
+    { t:"Assume someone else will catch it.", s:1 },
+    { t:"Forget it — they probably won't notice.", s:0 } ]},
+
+  /* EVOLVING THROUGH LEARNING */
+  { v:"learning", prompt:"You receive critical feedback on your work that stings but may well be fair.", options:[
+    { t:"Sit with it, work out what's true, and change how you work.", s:3 },
+    { t:"Defend your choices and explain why the feedback is wrong.", s:0 },
+    { t:"Accept it politely, then carry on exactly as before.", s:1 },
+    { t:"Feel deflated and quietly avoid that kind of work.", s:1 } ]},
+  { v:"learning", prompt:"You discover a method or tool that's clearly better than the one your team currently uses.", options:[
+    { t:"Learn it properly, then share it so the whole team benefits.", s:3 },
+    { t:"Use it quietly to get ahead of others.", s:1 },
+    { t:"Stick with the familiar way to avoid the effort.", s:0 },
+    { t:"Mention it once but don't help anyone adopt it.", s:1 } ]},
+  { v:"learning", prompt:"A new requirement means learning something unfamiliar and uncomfortable.", options:[
+    { t:"Invest your own time to learn it and ask for help where you need it.", s:3 },
+    { t:"Do the bare minimum until you're forced to.", s:1 },
+    { t:"Resist it and argue the old way was fine.", s:1 },
+    { t:"Quietly hope someone else picks it up.", s:0 } ]},
+  { v:"learning", prompt:"Your manager points out a skill gap that's holding you back.", options:[
+    { t:"Own it, make a plan to close it, and ask for the right resources.", s:3 },
+    { t:"Acknowledge it but take no real action.", s:1 },
+    { t:"Feel it's unfair and defend yourself.", s:0 },
+    { t:"Agree politely and hope it isn't raised again.", s:1 } ]},
+  { v:"learning", prompt:"A junior colleague clearly knows a tool far better than you do.", options:[
+    { t:"Ask them to teach you, openly.", s:3 },
+    { t:"Figure it out alone to avoid looking less capable.", s:1 },
+    { t:"Avoid the tool so the gap doesn't show.", s:0 },
+    { t:"Learn just enough to get by, privately.", s:1 } ]},
+
+  /* HUMILITY WITH TEAMWORK */
+  { v:"teamwork", prompt:"Something you and a teammate built has succeeded and leadership is praising it. Your teammate did more of the heavy lifting.", options:[
+    { t:"Make sure your teammate's contribution is clearly recognised.", s:3 },
+    { t:"Accept the praise — no need to complicate things.", s:1 },
+    { t:"Take the lead in describing \u201Cwhat I did.\u201D", s:0 },
+    { t:"Stay quiet and let it land however it lands.", s:1 } ]},
+  { v:"teamwork", prompt:"A colleague from a very different background proposes an approach that feels unfamiliar or odd to you.", options:[
+    { t:"Hear it out properly and judge it on merit, not on how unfamiliar it feels.", s:3 },
+    { t:"Dismiss it — it's not how things are usually done here.", s:0 },
+    { t:"Politely ignore it and carry on your own way.", s:1 },
+    { t:"Agree to their face, then disregard it.", s:0 } ]},
+  { v:"teamwork", prompt:"A teammate is overloaded and clearly struggling, while your own work is under control.", options:[
+    { t:"Step in to help without being asked.", s:3 },
+    { t:"Help only if your manager tells you to.", s:1 },
+    { t:"Focus on your own tasks — their workload isn't your problem.", s:0 },
+    { t:"Offer help only if they explicitly ask for it.", s:2 } ]},
+  { v:"teamwork", prompt:"In a group decision, your idea and a colleague's both work — but theirs is slightly better.", options:[
+    { t:"Back their idea openly because it's stronger.", s:3 },
+    { t:"Push your own because you proposed it.", s:1 },
+    { t:"Stay neutral so you don't lose face.", s:1 },
+    { t:"Agree now, then quietly undermine it later.", s:0 } ]},
+  { v:"teamwork", prompt:"A new team member is struggling to settle in, and others are mostly ignoring them.", options:[
+    { t:"Make a real effort to include and support them.", s:3 },
+    { t:"Assume they'll sort it out for themselves.", s:1 },
+    { t:"Keep your distance, like everyone else.", s:0 },
+    { t:"Be friendly only when it's convenient.", s:1 } ]},
+
+  /* DISCUSS THEN COMPLY */
+  { v:"comply", prompt:"In a meeting, a decision is forming that you genuinely think is a mistake.", options:[
+    { t:"Voice your concern clearly with your reasoning; if the decision still goes the other way, commit to it fully.", s:3 },
+    { t:"Stay quiet to avoid friction, then go along with it.", s:1 },
+    { t:"Keep pushing back and resist even after it's decided.", s:1 },
+    { t:"Say nothing in the room, then quietly do it your own way.", s:0 } ]},
+  { v:"comply", prompt:"A decision you argued against has been finalised. Now it's time to execute it.", options:[
+    { t:"Execute it wholeheartedly, as though it were your own idea.", s:3 },
+    { t:"Execute it half-heartedly, letting your disagreement show.", s:1 },
+    { t:"Slow-walk it, hoping it gets reversed.", s:0 },
+    { t:"Re-open the debate again instead of executing.", s:1 } ]},
+  { v:"comply", prompt:"Your manager gives you an instruction whose reasoning you don't understand.", options:[
+    { t:"Ask to understand the \u201Cwhy,\u201D discuss it, then comply fully.", s:3 },
+    { t:"Comply at once without understanding, just to be agreeable.", s:1 },
+    { t:"Refuse until you're completely convinced.", s:1 },
+    { t:"Ignore it and do what you think is best instead.", s:0 } ]},
+  { v:"comply", prompt:"You strongly believe a new policy is wrong, but it's already been decided and rolled out.", options:[
+    { t:"Raise your concern once through the right channel, then commit fully to making it work.", s:3 },
+    { t:"Comply, but make sure everyone knows you disagree.", s:1 },
+    { t:"Quietly ignore the parts you disagree with.", s:0 },
+    { t:"Comply in silence, the way you always do.", s:1 } ]},
+  { v:"comply", prompt:"Your team is about to lock in a plan you have real doubts about — and there's still time to speak.", options:[
+    { t:"Voice your doubts clearly now, with reasons, before it's decided.", s:3 },
+    { t:"Stay quiet now and raise objections after it's decided.", s:0 },
+    { t:"Hint vaguely at concerns without really saying them.", s:1 },
+    { t:"Say nothing and just go along.", s:1 } ]},
+
+  /* POSITIVITY & FUN */
+  { v:"positivity", prompt:"A stretch of work has turned stressful and morale on the team is dipping.", options:[
+    { t:"Keep a constructive, steady attitude and help lift the mood while still doing the work well.", s:3 },
+    { t:"Vent your frustration openly and let it spread.", s:0 },
+    { t:"Put your head down silently and just grind through.", s:1 },
+    { t:"Wait for someone else to fix the mood.", s:1 } ]},
+  { v:"positivity", prompt:"A task in front of you is tedious and unglamorous, but it genuinely needs doing.", options:[
+    { t:"Find a way to do it well and keep a good attitude about it.", s:3 },
+    { t:"Do it resentfully and complain the whole way through.", s:0 },
+    { t:"Rush it carelessly just to be rid of it.", s:1 },
+    { t:"Try to pass it to someone else.", s:1 } ]},
+  { v:"positivity", prompt:"Something has gone wrong and the team is deflated after a setback.", options:[
+    { t:"Acknowledge the setback honestly, then help refocus everyone on what's next.", s:3 },
+    { t:"Dwell on the failure and who's to blame.", s:0 },
+    { t:"Pretend everything's fine and brush past it.", s:1 },
+    { t:"Withdraw and disengage.", s:1 } ]},
+  { v:"positivity", prompt:"A long, demanding project is steadily grinding the team down.", options:[
+    { t:"Stay steady and find small ways to keep both spirits and standards up.", s:3 },
+    { t:"Complain along with everyone to bond over the misery.", s:0 },
+    { t:"Detach and just count down to the end.", s:1 },
+    { t:"Push relentless cheerfulness that ignores how hard it is.", s:1 } ]},
+  { v:"positivity", prompt:"You're having a personally rough day but still have people-facing and team duties.", options:[
+    { t:"Manage your mood so it doesn't land on others, and do the work well.", s:3 },
+    { t:"Let the bad mood show and affect those around you.", s:0 },
+    { t:"Go through the motions flatly.", s:1 },
+    { t:"Put on a hollow, over-the-top front.", s:1 } ]}
+];
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+SCENARIOS.forEach((s,i)=>{ s.id="q"+i; s.order=shuffle(s.options.map((_,k)=>k)); });
+
+const state={screen:"welcome",idx:0,name:"",dept:"",answers:{}};
+const root=document.getElementById("root");
+
+const RING=`<svg class="watermark" width="280" height="280" viewBox="0 0 280 280" aria-hidden="true">
+  <circle cx="140" cy="140" r="120" fill="none" stroke="#7E2E41" stroke-width="1.5"/>
+  <circle cx="140" cy="140" r="92" fill="none" stroke="#7E2E41" stroke-width="1.5"/>
+  <circle cx="140" cy="140" r="64" fill="none" stroke="#7E2E41" stroke-width="1.5"/></svg>`;
+const LOGO="data:image/png;base64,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";
+function emblem(){return `<img class="logo" src="${LOGO}" alt="Ten Wellness"/>`;}
+function brand(){return `<div class="brandbar">${emblem()}<div class="eyebrow">Ten Wellness - Values Assessment</div></div>`;}
+
+function render(){({welcome,name:nameScreen,quiz,results}[state.screen==="name"?"name":state.screen])();}
+
+function welcome(){
+  root.innerHTML=brand()+`<div class="card">${RING}
+    <p class="intro-eyebrow">A few moments of your time</p>
+    <h1>Welcome. We're glad you're here.</h1>
+    <p class="lead">This isn't a test to pass or fail, and there are no trick questions. You'll read short, everyday situations — the kind anyone at Ten Wellness might meet, in any team — and pick the response closest to what you'd really do.</p>
+    <ul class="clean">
+      <li>About 40 short situations — roughly twenty minutes.</li>
+      <li>Answer honestly, not strategically. That's what makes it useful.</li>
+      <li>It's a window into how we work, as much as a look at how you do.</li>
+    </ul>
+    <p class="fineprint">Your answers stay in your browser on this page until you choose to save them.</p>
+    <div class="row"><button class="btn" onclick="go('name')">Begin</button></div></div>`;
+}
+function nameScreen(){
+  root.innerHTML=brand()+`<div class="card">${RING}
+    <p class="intro-eyebrow">Before we start</p>
+    <h2>A little about you</h2>
+    <p class="fineprint" style="margin-bottom:22px">Just enough to label your results.</p>
+    <div class="twofield">
+      <div><label class="fld" for="nm">Your name</label>
+        <input id="nm" type="text" placeholder="First and last name" value="${esc(state.name)}" oninput="state.name=this.value" onkeydown="if(event.key==='Enter')startQuiz()"/></div>
+      <div><label class="fld" for="dp">Team or role <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+        <input id="dp" type="text" placeholder="e.g. Reception, Finance, Advisory" value="${esc(state.dept)}" oninput="state.dept=this.value" onkeydown="if(event.key==='Enter')startQuiz()"/></div>
+    </div>
+    <div class="row" style="margin-top:22px">
+      <button class="btn ghost" onclick="go('welcome')">Back</button>
+      <button class="btn" onclick="startQuiz()">Start</button></div></div>`;
+  setTimeout(()=>{const n=document.getElementById("nm");if(n)n.focus();},40);
+}
+function startQuiz(){ if(!state.name.trim()){const n=document.getElementById("nm");if(n){n.focus();n.style.borderColor="var(--low)";}return;} go("quiz"); }
+
+function quiz(){
+  const s=SCENARIOS[state.idx],total=SCENARIOS.length,pct=Math.round(state.idx/total*100),chosen=state.answers[s.id];
+  const opts=s.order.map(k=>{const o=s.options[k];
+    return `<button class="opt" aria-pressed="${chosen===k}" onclick="pick('${s.id}',${k})"><span class="dot"></span><span>${esc(o.t)}</span></button>`;}).join("");
+  root.innerHTML=brand()+`<div class="card">
+    <div class="progress"><div class="ptrack"><div class="pfill" style="width:${pct}%"></div></div><div class="pcount">${state.idx+1} / ${total}</div></div>
+    <span class="vtag">Situation ${state.idx+1}</span>
+    <p class="scenario">${esc(s.prompt)}</p>
+    <div class="opts">${opts}</div>
+    <div class="row" style="margin-top:20px">
+      <button class="btn ghost" onclick="prev()" ${state.idx===0?'disabled':''}>Back</button>
+      <div class="spacer"></div>
+      <button class="btn" onclick="next()" ${chosen===undefined?'disabled':''}>${state.idx===total-1?'See results':'Next'}</button></div></div>`;
+}
+function pick(id,k){state.answers[id]=k;quiz();}
+function next(){if(state.answers[SCENARIOS[state.idx].id]===undefined)return;if(state.idx<SCENARIOS.length-1){state.idx++;quiz();}else go('results');}
+function prev(){if(state.idx>0){state.idx--;quiz();}}
+
+function scores(){const o={};for(const k in VALUES)o[k]={sum:0,max:0,items:[]};
+  SCENARIOS.forEach(s=>{const c=state.answers[s.id];const op=c!==undefined?s.options[c]:null;
+    o[s.v].max+=3;o[s.v].sum+=op?op.s:0;o[s.v].items.push({q:s.prompt,a:op?op.t:"—",s:op?op.s:0});});
+  for(const k in o)o[k].pct=o[k].max?Math.round(o[k].sum/o[k].max*100):0;return o;}
+function band(p){ if(p>=80)return{cls:"s",word:"Strong"}; if(p>=55)return{cls:"m",word:"Moderate"}; return{cls:"c",word:"Watch"}; }
+function pill(s){if(s>=3)return["hi","strong"];if(s>=1)return["mid","partial"];return["lo","off"];}
+
+function results(){
+  const sc=scores(),keys=Object.keys(VALUES);
+  const strong=[],mod=[],watch=[];
+  keys.forEach(k=>{const b=band(sc[k].pct);(b.cls==="s"?strong:b.cls==="m"?mod:watch).push(VALUES[k].name);});
+  const sline=(cls,label,arr)=>arr.length?`<div class="sumline"><span class="sumtag ${cls}">${label}</span><span>${arr.map(esc).join(", ")}</span></div>`:"";
+  const bars=keys.map(k=>{const b=band(sc[k].pct);
+    const ans=sc[k].items.map(it=>{const[pc,pl]=pill(it.s);
+      return `<div class="ans"><div class="q">${esc(it.q)}</div><div class="a"><span class="pill ${pc}">${pl}</span><span>${esc(it.a)}</span></div></div>`;}).join("");
+    const flag=VALUES[k].flag?`<div class="barflag">${esc(VALUES[k].flag)}</div>`:"";
+    return `<div class="bar"><div class="bartop"><span class="barname">${esc(VALUES[k].name)}</span><span class="barpct">${sc[k].pct}% \u00B7 ${b.word}</span></div>
+      <div class="bartrack"><div class="barfill ${b.cls}" style="width:${Math.max(3,sc[k].pct)}%"></div></div>
+      <div class="barread">${esc(VALUES[k].reads[b.cls])}</div>${flag}
+      <details class="answers no-print"><summary>See answers</summary>${ans}</details></div>`;}).join("");
+  root.innerHTML=brand()+`<div class="card" id="report-card">
+    <div class="meta"><div><div class="sub" style="text-transform:uppercase;letter-spacing:.16em;font-size:.68rem">Results for</div>
+      <div class="name">${esc(state.name||"—")}</div>${state.dept?`<div class="sub">${esc(state.dept)}</div>`:""}</div>
+      <div class="sub">${new Date().toLocaleString()}</div></div>
+    <p class="lead" style="margin-bottom:4px">Thank you, ${esc(first())}.</p>
+    <div class="note"><b>This is one input, not a decision.</b> It shows how the answers line up with the Ten Wellness values, and where to dig in. It isn't a pass or fail — a person reviews it and makes the call.</div>
+    <div class="summary">${sline("s","Strong",strong)}${sline("m","Confirm",mod)}${sline("c","Probe",watch)}</div>
+    <div class="bars">${bars}</div>
+    <div class="row no-print" style="margin-top:8px">
+      <button class="btn" onclick="downloadPdf()">Download PDF</button>
+      <button class="btn ghost" onclick="window.print()">Print</button></div>
+    <p class="footnote">Strong \u2265 80% \u00B7 Moderate 55\u201379% \u00B7 Watch &lt; 55%. Each value is scored from five situations. Scores show fit with each value, never one overall score. The italic notes mark values where a high score should be double-checked for real behaviour, not charm or simple agreement.</p></div>
+  <div class="row no-print" style="margin-top:18px">
+    <button class="btn" onclick="downloadPdf()">Download PDF</button>
+    <button class="btn ghost" onclick="window.print()">Print</button></div>
+  <p id="dl-status" class="fineprint no-print" style="margin-top:10px;text-align:center"></p>`;
+}
+
+function buildPrintable(){
+  const sc=scores(),keys=Object.keys(VALUES);
+  const strong=[],mod=[],watch=[];
+  keys.forEach(k=>{const b=band(sc[k].pct);(b.cls==="s"?strong:b.cls==="m"?mod:watch).push(VALUES[k].name);});
+  const barColor={s:'#828764',m:'#C16E4C',c:'#7E2E41'};
+  const sline=(col,bg,label,arr)=>arr.length?`<div style="display:flex;gap:10px;align-items:baseline;margin:0 0 7px;font-size:14px"><span style="flex:0 0 auto;min-width:96px;text-align:center;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:99px;color:${col};background:${bg}">${label}</span><span>${arr.map(esc).join(', ')}</span></div>`:'';
+  const bars=keys.map(k=>{const b=band(sc[k].pct);
+    const flag=VALUES[k].flag?`<div style="font-size:11px;color:#A85A33;font-style:italic;margin-top:3px">${esc(VALUES[k].flag)}</div>`:'';
+    return `<div style="margin:0 0 13px;page-break-inside:avoid;break-inside:avoid">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="font-weight:600;font-size:15px">${esc(VALUES[k].name)}</span><span style="font-size:13px;color:#7C766A">${sc[k].pct}% \u00B7 ${b.word}</span></div>
+      <div style="height:8px;background:#ECE7D7;border-radius:99px;overflow:hidden;margin-top:5px"><div style="height:100%;width:${Math.max(3,sc[k].pct)}%;background:${barColor[b.cls]}"></div></div>
+      <div style="font-size:12px;color:#3A332E;margin-top:4px">${esc(VALUES[k].reads[b.cls])}</div>${flag}</div>`;}).join('');
+  return `<div style="width:760px;box-sizing:border-box;background:#FCFBF3;color:#242A2A;font-family:'Noto Naskh Arabic',Georgia,serif;padding:36px 40px;line-height:1.55">
+    <div style="display:flex;align-items:center;gap:12px;border-bottom:1px solid #E4DFCF;padding-bottom:15px;margin-bottom:20px">
+      <img src="${LOGO}" style="height:40px;width:auto"/>
+      <div style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#7E2E41;font-weight:600">Ten Wellness — Values Assessment</div></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-bottom:18px">
+      <div><div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7C766A">Results for</div>
+        <div style="font-size:22px;font-weight:600">${esc(state.name||'—')}</div>${state.dept?`<div style="font-size:13px;color:#7C766A">${esc(state.dept)}</div>`:''}</div>
+      <div style="font-size:12px;color:#7C766A">${new Date().toLocaleString()}</div></div>
+    <div style="background:#F1ECDD;border:1px solid #E4DFCF;border-radius:10px;padding:12px 15px;font-size:13px;color:#4A3F37;margin-bottom:18px;page-break-inside:avoid">
+      <b style="color:#7E2E41">This is one input, not a decision.</b> It shows how the answers line up with the Ten Wellness values, and where to dig in. It isn't a pass or fail — a person reviews it and makes the call.</div>
+    <div style="margin-bottom:18px;page-break-inside:avoid">
+      ${sline('#5F6540','#ECEDDF','Strong',strong)}
+      ${sline('#A85A33','#F6E7DC','Confirm',mod)}
+      ${sline('#7E2E41','#F1E1E4','Probe',watch)}</div>
+    ${bars}
+    <div style="font-size:11px;color:#7C766A;margin-top:16px;border-top:1px solid #EDE9DC;padding-top:12px">Strong \u2265 80% \u00B7 Moderate 55\u201379% \u00B7 Watch &lt; 55%. Each value scored from five situations. Scores show fit with each value, never one overall score.</div>
+  </div>`;
+}
+
+function downloadPdf(){
+  const fn='Ten Wellness Values - '+(state.name||'candidate')+'.pdf';
+  const st=document.getElementById('dl-status');
+  const say=function(h){ if(st) st.innerHTML=h; };
+  if(!window.html2pdf){
+    say('The PDF tool didn\u2019t load here. Please open this page in a browser (Chrome or Safari) and tap Download again.');
+    try{ window.print(); }catch(e){}
+    return;
+  }
+  say('Preparing your PDF\u2026');
+  const holder=document.createElement('div');
+  holder.style.cssText='position:fixed;left:0;top:0;width:800px;background:#FCFBF3;z-index:2147483647';
+  holder.innerHTML=buildPrintable();
+  document.body.appendChild(holder);
+  const target=holder.firstElementChild;
+  const opt={margin:[8,8,10,8],filename:fn,image:{type:'jpeg',quality:.98},
+    html2canvas:{scale:2,useCORS:true,backgroundColor:'#FCFBF3',windowWidth:820},
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['avoid-all','css','legacy']}};
+  window.html2pdf().set(opt).from(target).outputPdf('blob').then(function(blob){
+    holder.remove();
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=fn;
+    document.body.appendChild(a); a.click(); a.remove();
+    say('If your download didn\u2019t start, <a href="'+url+'" download="'+fn+'" target="_blank" rel="noopener" style="color:var(--burgundy);font-weight:600">tap here to open and save your PDF</a>.');
+  }).catch(function(){
+    holder.remove();
+    say('Couldn\u2019t save here. Please open this page in a browser and tap Download again.');
+    try{ window.print(); }catch(e){}
+  });
+}
+
+function go(s){state.screen=s;window.scrollTo(0,0);render();}
+function first(){return (state.name.trim().split(/\s+/)[0])||"there";}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+render();
+</script>
+</body>
+</html>
